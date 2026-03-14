@@ -1,11 +1,11 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { 
-    View, 
-    Text, 
-    StyleSheet, 
-    FlatList, 
-    TouchableOpacity, 
-    ActivityIndicator, 
+import {
+    View,
+    Text,
+    StyleSheet,
+    FlatList,
+    TouchableOpacity,
+    ActivityIndicator,
     RefreshControl,
     SafeAreaView,
     StatusBar
@@ -19,20 +19,20 @@ import { getGoals, deleteGoal, markGoalAsCompleted } from '../services/api';
 
 type HomeScreenNavigationProp = StackNavigationProp<RootStackParamList, 'Home'>;
 
-const HomeScreen = () => {
+export default function HomeScreen() {
     const navigation = useNavigation<HomeScreenNavigationProp>();
-    const [goals, setGoals] = useState<Goal[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [goalList, setGoalList] = useState<Goal[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
 
     const fetchGoals = async () => {
         try {
             const response = await getGoals();
-            setGoals(response.data);
+            setGoalList(response.data);
         } catch (error) {
             console.error('Error fetching goals:', error);
         } finally {
-            setLoading(false);
+            setIsLoading(false);
             setRefreshing(false);
         }
     };
@@ -77,7 +77,7 @@ const HomeScreen = () => {
             </View>
             <Text style={styles.emptyTitle}>No goals yet</Text>
             <Text style={styles.emptySubtitle}>Start by adding a new goal to track your progress.</Text>
-            <TouchableOpacity 
+            <TouchableOpacity
                 style={styles.emptyButton}
                 onPress={() => navigation.navigate('CreateGoal')}
             >
@@ -86,10 +86,10 @@ const HomeScreen = () => {
         </View>
     );
 
-    if (loading && !refreshing) {
+    if (isLoading && !refreshing) {
         return (
             <View style={styles.centerContainer}>
-                <ActivityIndicator size="large" color="#6366F1" />
+                <ActivityIndicator size="large" color="#8B5CF6" />
             </View>
         );
     }
@@ -104,11 +104,11 @@ const HomeScreen = () => {
                 </View>
 
                 <FlatList
-                    data={goals}
+                    data={goalList}
                     keyExtractor={(item) => item._id}
                     renderItem={({ item }) => (
-                        <GoalCard 
-                            goal={item} 
+                        <GoalCard
+                            goal={item}
                             onToggleComplete={handleToggleComplete}
                             onEdit={handleEdit}
                             onDelete={handleDelete}
@@ -117,12 +117,12 @@ const HomeScreen = () => {
                     contentContainerStyle={styles.listContent}
                     showsVerticalScrollIndicator={false}
                     refreshControl={
-                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#6366F1']} />
+                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#8B5CF6']} />
                     }
                     ListEmptyComponent={renderEmptyState}
                 />
 
-                <TouchableOpacity 
+                <TouchableOpacity
                     style={styles.fab}
                     onPress={() => navigation.navigate('CreateGoal')}
                     activeOpacity={0.8}
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 1,
-        backgroundColor: '#FAFAFA',
+        backgroundColor: '#F9FAFB',
     },
     header: {
         paddingHorizontal: 20,
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: '#FAFAFA',
+        backgroundColor: '#F9FAFB',
     },
     emptyContainer: {
         flex: 1,
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
         marginBottom: 24,
     },
     emptyButton: {
-        backgroundColor: '#6366F1',
+        backgroundColor: '#8B5CF6',
         paddingHorizontal: 24,
         paddingVertical: 12,
         borderRadius: 12,
@@ -212,18 +212,16 @@ const styles = StyleSheet.create({
         position: 'absolute',
         right: 24,
         bottom: 24,
-        backgroundColor: '#6366F1',
+        backgroundColor: '#8B5CF6',
         width: 64,
         height: 64,
         borderRadius: 32,
         justifyContent: 'center',
         alignItems: 'center',
-        shadowColor: '#6366F1',
+        shadowColor: '#8B5CF6',
         shadowOffset: { width: 0, height: 8 },
         shadowOpacity: 0.3,
         shadowRadius: 12,
         elevation: 8,
     },
 });
-
-export default HomeScreen;

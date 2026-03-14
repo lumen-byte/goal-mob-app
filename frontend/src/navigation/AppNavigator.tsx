@@ -9,7 +9,7 @@ import EditGoalScreen from '../screens/EditGoalScreen';
 
 const Stack = createStackNavigator<RootStackParamList>();
 
-const AppNavigator = () => {
+export default function AppNavigator() {
     return (
         <NavigationContainer>
             <Stack.Navigator
@@ -25,6 +25,4 @@ const AppNavigator = () => {
             </Stack.Navigator>
         </NavigationContainer>
     );
-};
-
-export default AppNavigator;
+}

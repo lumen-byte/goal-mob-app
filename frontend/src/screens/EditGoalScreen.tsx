@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { 
-    View, 
-    Text, 
-    StyleSheet, 
-    TouchableOpacity, 
-    ScrollView, 
+import {
+    View,
+    Text,
+    StyleSheet,
+    TouchableOpacity,
+    ScrollView,
     SafeAreaView,
     ActivityIndicator,
     KeyboardAvoidingView,
@@ -18,15 +18,15 @@ import { RootStackParamList } from '../types';
 
 type EditGoalRouteProp = RouteProp<RootStackParamList, 'EditGoal'>;
 
-const EditGoalScreen = () => {
+export default function EditGoalScreen() {
     const navigation = useNavigation();
     const route = useRoute<EditGoalRouteProp>();
     const { goal } = route.params;
 
     const [title, setTitle] = useState(goal.title);
     const [description, setDescription] = useState(goal.description);
-    const [loading, setLoading] = useState(false);
-    const [errors, setErrors] = useState<{ title?: string; description?: string }>({});
+    const [isLoading, setIsLoading] = useState(false);
+    const [formErrors, setFormErrors] = useState<{ title?: string; description?: string }>({});
 
     const handleUpdate = async () => {
         const newErrors: { title?: string; description?: string } = {};
@@ -34,11 +34,11 @@ const EditGoalScreen = () => {
         if (!description.trim()) newErrors.description = 'Description is required';
 
         if (Object.keys(newErrors).length > 0) {
-            setErrors(newErrors);
+            setFormErrors(newErrors);
             return;
         }
 
-        setLoading(true);
+        setIsLoading(true);
         try {
             await updateGoal(goal._id, { title, description });
             navigation.goBack();
@@ -46,13 +46,13 @@ const EditGoalScreen = () => {
             console.error('Error updating goal:', error);
             alert('Failed to update goal. Please try again.');
         } finally {
-            setLoading(false);
+            setIsLoading(false);
         }
     };
 
     return (
         <SafeAreaView style={styles.safeArea}>
-            <KeyboardAvoidingView 
+            <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={{ flex: 1 }}
             >
@@ -61,21 +61,21 @@ const EditGoalScreen = () => {
                         <ChevronLeft size={24} color="#1E293B" />
                     </TouchableOpacity>
                     <Text style={styles.headerTitle}>Edit Goal</Text>
-                    <View style={{ width: 40 }} /> 
+                    <View style={{ width: 40 }} />
                 </View>
 
                 <ScrollView contentContainerStyle={styles.content}>
                     <Text style={styles.subTitle}>Refine your goal details.</Text>
-                    
+
                     <InputField
                         label="Goal Title"
                         placeholder="e.g., Learn React Native"
                         value={title}
                         onChangeText={(text) => {
                             setTitle(text);
-                            if (errors.title) setErrors({ ...errors, title: undefined });
+                            if (formErrors.title) setFormErrors({ ...formErrors, title: undefined });
                         }}
-                        error={errors.title}
+                        error={formErrors.title}
                     />
 
                     <InputField
@@ -84,21 +84,21 @@ const EditGoalScreen = () => {
                         value={description}
                         onChangeText={(text) => {
                             setDescription(text);
-                            if (errors.description) setErrors({ ...errors, description: undefined });
+                            if (formErrors.description) setFormErrors({ ...formErrors, description: undefined });
                         }}
-                        error={errors.description}
+                        error={formErrors.description}
                         multiline
                         numberOfLines={4}
                         textAlignVertical="top"
                         style={styles.textArea}
                     />
 
-                    <TouchableOpacity 
-                        style={[styles.updateButton, loading && styles.disabledButton]} 
+                    <TouchableOpacity
+                        style={[styles.updateButton, isLoading && styles.disabledButton]}
                         onPress={handleUpdate}
-                        disabled={loading}
+                        disabled={isLoading}
                     >
-                        {loading ? (
+                        {isLoading ? (
                             <ActivityIndicator color="#FFFFFF" />
                         ) : (
                             <Text style={styles.updateButtonText}>Update Goal</Text>
@@ -150,13 +150,13 @@ const styles = StyleSheet.create({
         paddingTop: 12,
     },
     updateButton: {
-        backgroundColor: '#6366F1',
+        backgroundColor: '#8B5CF6',
         height: 56,
         borderRadius: 16,
         justifyContent: 'center',
         alignItems: 'center',
         marginTop: 16,
-        shadowColor: '#6366F1',
+        shadowColor: '#8B5CF6',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.2,
         shadowRadius: 8,
@@ -171,5 +171,3 @@ const styles = StyleSheet.create({
         fontWeight: '700',
     },
 });
-
-export default EditGoalScreen;

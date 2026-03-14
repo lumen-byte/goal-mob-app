@@ -10,7 +10,7 @@ interface GoalCardProps {
     onDelete: (id: string) => void;
 }
 
-const GoalCard: React.FC<GoalCardProps> = ({ goal, onToggleComplete, onEdit, onDelete }) => {
+export default function GoalCard({ goal, onToggleComplete, onEdit, onDelete }: GoalCardProps) {
     const isCompleted = goal.status === 'completed';
 
     const handleDelete = () => {
@@ -25,7 +25,7 @@ const GoalCard: React.FC<GoalCardProps> = ({ goal, onToggleComplete, onEdit, onD
     };
 
     return (
-        <View style={[styles.card, isCompleted && styles.completedCard]}>
+        <View style={[styles.goalItemCard, isCompleted && styles.completedCard]}>
             <View style={styles.header}>
                 <View style={styles.titleContainer}>
                     <Text style={[styles.title, isCompleted && styles.completedText]}>{goal.title}</Text>
@@ -45,18 +45,18 @@ const GoalCard: React.FC<GoalCardProps> = ({ goal, onToggleComplete, onEdit, onD
             <View style={styles.footer}>
                 <View style={styles.actions}>
                     {!isCompleted && (
-                        <TouchableOpacity 
-                            style={styles.actionButton} 
+                        <TouchableOpacity
+                            style={styles.actionButton}
                             onPress={() => onToggleComplete(goal._id)}
                             activeOpacity={0.7}
                         >
-                            <CheckCircle2 size={18} color="#6366F1" />
+                            <CheckCircle2 size={18} color="#8B5CF6" />
                             <Text style={styles.actionText}>Mark Done</Text>
                         </TouchableOpacity>
                     )}
-                    
-                    <TouchableOpacity 
-                        style={styles.actionButton} 
+
+                    <TouchableOpacity
+                        style={styles.actionButton}
                         onPress={() => onEdit(goal)}
                         activeOpacity={0.7}
                     >
@@ -64,8 +64,8 @@ const GoalCard: React.FC<GoalCardProps> = ({ goal, onToggleComplete, onEdit, onD
                         <Text style={[styles.actionText, { color: '#64748B' }]}>Edit</Text>
                     </TouchableOpacity>
 
-                    <TouchableOpacity 
-                        style={styles.actionButton} 
+                    <TouchableOpacity
+                        style={styles.actionButton}
                         onPress={handleDelete}
                         activeOpacity={0.7}
                     >
@@ -76,10 +76,10 @@ const GoalCard: React.FC<GoalCardProps> = ({ goal, onToggleComplete, onEdit, onD
             </View>
         </View>
     );
-};
+}
 
 const styles = StyleSheet.create({
-    card: {
+    goalItemCard: {
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
         padding: 16,
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
         fontWeight: '600',
     },
     pendingBadgeText: {
-        color: '#6366F1',
+        color: '#8B5CF6',
     },
     completedBadgeText: {
         color: '#10B981',
@@ -162,8 +162,6 @@ const styles = StyleSheet.create({
         marginLeft: 6,
         fontSize: 13,
         fontWeight: '600',
-        color: '#6366F1',
+        color: '#8B5CF6',
     },
 });
-
-export default GoalCard;

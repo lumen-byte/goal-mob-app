@@ -1,89 +1,89 @@
 const Goal = require('../models/Goal');
 
-const getGoals = async (req, res) => {
+async function fetchAllGoals(req, res) {
     try {
-        const goals = await Goal.find().sort({ createdAt: -1 });
-        res.status(200).json(goals);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
+        const goalList = await Goal.find().sort({ createdAt: -1 });
+        return res.status(200).json(goalList);
+    } catch (err) {
+        return res.status(500).json({ errorMessage: err.message });
     }
-};
+}
 
-const createGoal = async (req, res) => {
+async function addGoal(req, res) {
     try {
         const { title, description } = req.body;
 
         if (!title || !description) {
-            return res.status(400).json({ message: 'Please provide title and description' });
+            return res.status(400).json({ errorMessage: 'Title and description are required fields.' });
         }
 
-        const goal = await Goal.create({
+        const newGoal = await Goal.create({
             title,
             description,
             status: 'pending'
         });
 
-        res.status(201).json(goal);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
+        return res.status(201).json(newGoal);
+    } catch (err) {
+        return res.status(500).json({ errorMessage: err.message });
     }
-};
+}
 
-const updateGoal = async (req, res) => {
+async function modifyGoal(req, res) {
     try {
         const { title, description } = req.body;
-        const goal = await Goal.findById(req.params.id);
+        const existingGoal = await Goal.findById(req.params.id);
 
-        if (!goal) {
-            return res.status(404).json({ message: 'Goal not found' });
+        if (!existingGoal) {
+            return res.status(404).json({ errorMessage: 'Requested goal could not be found.' });
         }
 
-        goal.title = title || goal.title;
-        goal.description = description || goal.description;
+        existingGoal.title = title || existingGoal.title;
+        existingGoal.description = description || existingGoal.description;
 
-        const updatedGoal = await goal.save();
-        res.status(200).json(updatedGoal);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
+        const savedGoal = await existingGoal.save();
+        return res.status(200).json(savedGoal);
+    } catch (err) {
+        return res.status(500).json({ errorMessage: err.message });
     }
-};
+}
 
-const markGoalAsCompleted = async (req, res) => {
+async function setGoalCompleted(req, res) {
     try {
-        const goal = await Goal.findById(req.params.id);
+        const targetGoal = await Goal.findById(req.params.id);
 
-        if (!goal) {
-            return res.status(404).json({ message: 'Goal not found' });
+        if (!targetGoal) {
+            return res.status(404).json({ errorMessage: 'Requested goal could not be found.' });
         }
 
-        goal.status = 'completed';
-        const updatedGoal = await goal.save();
+        targetGoal.status = 'completed';
+        const updatedGoal = await targetGoal.save();
 
-        res.status(200).json(updatedGoal);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
+        return res.status(200).json(updatedGoal);
+    } catch (err) {
+        return res.status(500).json({ errorMessage: err.message });
     }
-};
+}
 
-const deleteGoal = async (req, res) => {
+async function removeGoal(req, res) {
     try {
-        const goal = await Goal.findById(req.params.id);
+        const goalToRemove = await Goal.findById(req.params.id);
 
-        if (!goal) {
-            return res.status(404).json({ message: 'Goal not found' });
+        if (!goalToRemove) {
+            return res.status(404).json({ errorMessage: 'Requested goal could not be found.' });
         }
 
-        await goal.deleteOne();
-        res.status(200).json({ id: req.params.id, message: 'Goal removed' });
-    } catch (error) {
-        res.status(500).json({ message: error.message });
+        await goalToRemove.deleteOne();
+        return res.status(200).json({ id: req.params.id, message: 'Goal successfully deleted.' });
+    } catch (err) {
+        return res.status(500).json({ errorMessage: err.message });
     }
-};
+}
 
 module.exports = {
-    getGoals,
-    createGoal,
-    updateGoal,
-    markGoalAsCompleted,
-    deleteGoal
+    fetchAllGoals,
+    addGoal,
+    modifyGoal,
+    setGoalCompleted,
+    removeGoal
 };

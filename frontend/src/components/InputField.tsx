@@ -6,9 +6,9 @@ interface InputFieldProps extends TextInputProps {
     error?: string;
 }
 
-const InputField: React.FC<InputFieldProps> = ({ label, error, ...props }) => {
+export default function InputField({ label, error, ...props }: InputFieldProps) {
     return (
-        <View style={styles.container}>
+        <View style={styles.mainWrapper}>
             <Text style={styles.label}>{label}</Text>
             <TextInput
                 style={[styles.input, error ? styles.inputError : null]}
@@ -18,10 +18,10 @@ const InputField: React.FC<InputFieldProps> = ({ label, error, ...props }) => {
             {error ? <Text style={styles.errorText}>{error}</Text> : null}
         </View>
     );
-};
+}
 
 const styles = StyleSheet.create({
-    container: {
+    mainWrapper: {
         marginBottom: 16,
     },
     label: {
@@ -54,5 +54,3 @@ const styles = StyleSheet.create({
         marginTop: 4,
     },
 });
-
-export default InputField;
